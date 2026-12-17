@@ -3,250 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soporte JG</title>
+  <title>Soporte JG — Protocolos de Atención Técnica</title>
   <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --accent-text: #062033;
+      --title-strong: #ffffff;
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #16a34a;
+      --accent-text: #ffffff;
+      --title-strong: #0f172a;
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
-      padding: 28px 20px 64px;
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--text);
     }
 
-    .contenedor {
-      max-width: 920px;
+    .app-container {
+      max-width: 1400px;
       margin: 0 auto;
+      padding: 24px 28px 64px;
     }
 
-    .encabezado {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 20px;
+    header.top-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 28px;
+      color: var(--title-strong);
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .header-actions {
+      display: flex;
       flex-wrap: wrap;
-    }
-
-    .encabezado h1 {
-      font-size: 24px;
-      color: #38bdf8;
-    }
-
-    .encabezado p {
-      color: #cbd5e1;
-      font-size: 14px;
-      margin-top: 4px;
+      align-items: center;
+      gap: 10px;
     }
 
     .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 6px 12px;
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
     }
 
-    .buscador-caja {
-      margin-bottom: 18px;
-    }
-
-    .buscador-caja input {
-      width: 100%;
-      padding: 12px 14px;
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
+      padding: 9px 14px;
       font-size: 14px;
-      outline: none;
-    }
-
-    .buscador-caja input:focus {
-      border-color: #38bdf8;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .tarjeta {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .tarjeta h2 {
-      font-size: 17px;
-      color: #f1f5f9;
-      margin-bottom: 6px;
-    }
-
-    .tarjeta p {
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .codigo-rapido {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-family: Consolas, monospace;
-      font-size: 12px;
-      color: #93c5fd;
-      word-break: break-all;
-    }
-
-    .btn {
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .btn:hover {
-      background: #0369a1;
+    .theme-btn:hover {
+      border-color: var(--accent);
     }
 
-    .aviso-copiado {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      background: #16a34a;
-      color: #ffffff;
-      padding: 10px 14px;
+    .guide-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .guide-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .guide-col strong {
+      display: block;
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .guide-col ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .guide-col li {
+      margin-bottom: 4px;
+    }
+
+    .guide-col p {
+      margin: 3px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .category-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tab-btn span {
+      display: block;
       font-size: 13px;
-      font-weight: 600;
-      display: none;
-      z-index: 10000;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
-    /* Creado por Javier Gómez 2027 */
-    .firma-jg {
-      position: fixed;
-      bottom: 10px;
-      left: 14px;
-      z-index: 9999;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      color: #ffffff;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 6px 11px;
-      border-radius: 8px;
-      pointer-events: none;
-      user-select: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="aviso-copiado" id="avisoCopiado">Comando copiado al portapapeles</div>
-
-  <div class="contenedor">
-    <div class="encabezado">
-      <div>
-        <h1>Soporte JG</h1>
-        <p>Panel rápido de comandos y utilidades de diagnóstico en Windows</p>
-      </div>
-      <div class="badge">Edición 2027</div>
-    </div>
-
-    <div class="buscador-caja">
-      <input
-        type="text"
-        id="buscador"
-        placeholder="Buscar herramienta o comando (ej. ipconfig, red, disco, sfc)..."
-        oninput="filtrarTarjetas()"
-      />
-    </div>
-
-    <div class="grid" id="gridTarjetas">
-      <div class="tarjeta" data-busqueda="red ipconfig dns renovar ip">
-        <div>
-          <h2>Renovar IP y limpiar DNS</h2>
-          <p>Útil cuando un equipo no navega o tiene conflictos de resolución de nombres.</p>
-        </div>
-        <div class="codigo-rapido">ipconfig /flushdns &amp;&amp; ipconfig /renew</div>
-        <button class="btn" onclick="copiarTexto('ipconfig /flushdns && ipconfig /renew')">Copiar comando</button>
-      </div>
-
-      <div class="tarjeta" data-busqueda="sistema archivos sfc reparar windows">
-        <div>
-          <h2>Revisar archivos de Windows</h2>
-          <p>Verifica y repara archivos dañados del sistema operativo desde CMD como administrador.</p>
-        </div>
-        <div class="codigo-rapido">sfc /scannow</div>
-        <button class="btn" onclick="copiarTexto('sfc /scannow')">Copiar comando</button>
-      </div>
-
-      <div class="tarjeta" data-busqueda="disco chkdsk errores unidad">
-        <div>
-          <h2>Verificar estado del disco</h2>
-          <p>Comprueba errores lógicos en la unidad principal del sistema.</p>
-        </div>
-        <div class="codigo-rapido">chkdsk C: /f /r</div>
-        <button class="btn" onclick="copiarTexto('chkdsk C: /f /r')">Copiar comando</button>
-      </div>
-
-      <div class="tarjeta" data-busqueda="red ping conectividad internet router">
-        <div>
-          <h2>Prueba rápida de conexión</h2>
-          <p>Verifica latencia y pérdida de paquetes hacia un servidor externo.</p>
-        </div>
-        <div class="codigo-rapido">ping 8.8.8.8 -t</div>
-        <button class="btn" onclick="copiarTexto('ping 8.8.8.8 -t')">Copiar comando</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Creado por Javier Gómez 2027 -->
-  <div class="firma-jg">Creado por Javier Gómez 2027 · Hecho con amor ❤️</div>
-
-  <script>
-    function copiarTexto(texto) {
-      navigator.clipboard.writeText(texto).then(() => {
-        const aviso = document.getElementById("avisoCopiado");
-        aviso.style.display = "block";
-        setTimeout(() => {
-          aviso.style.display = "none";
-        }, 1800);
-      });
+    .tab-btn:hover {
+      border-color: var(--accent);
     }
 
-    function filtrarTarjetas() {
-      const consulta = document.getElementById("buscador").value.toLowerCase().trim();
-      const tarjetas = document.querySelectorAll(".tarjeta");
-      tarjetas.forEach((tarjeta) => {
-        const texto = (tarjeta.innerText + " " + (tarjeta.dataset.busqueda || "")).toLowerCase();
-        tarjeta.style.display = texto.includes(consulta) ? "flex" : "none";
-      });
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--title-strong);
     }
-  </script>
-</body>
-</html>
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .protocol-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .protocol-item strong {
+      display: block;
+      font-size: 17
