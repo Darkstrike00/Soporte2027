@@ -4,14 +4,149 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Soporte JG</title>
-  <!-- Aquí van tus estilos y scripts actuales si los copias de tu archivo -->
-</head>
-<body>
-
-  <!-- Aquí va todo el contenido actual de tu herramienta Soporte JG -->
-
-  <!-- Creado por Javier Gómez 2027 -->
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 28px 20px 64px;
+    }
+
+    .contenedor {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .encabezado {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .encabezado h1 {
+      font-size: 24px;
+      color: #38bdf8;
+    }
+
+    .encabezado p {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .buscador-caja {
+      margin-bottom: 18px;
+    }
+
+    .buscador-caja input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .buscador-caja input:focus {
+      border-color: #38bdf8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .tarjeta {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tarjeta h2 {
+      font-size: 17px;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .tarjeta p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .codigo-rapido {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #93c5fd;
+      word-break: break-all;
+    }
+
+    .btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #0369a1;
+    }
+
+    .aviso-copiado {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 10000;
+    }
+
+    /* Creado por Javier Gómez 2027 */
     .firma-jg {
       position: fixed;
       bottom: 10px;
@@ -21,14 +156,97 @@
       font-size: 12px;
       font-weight: 500;
       color: #ffffff;
-      background: rgba(15, 23, 42, 0.78);
-      padding: 5px 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 6px 11px;
       border-radius: 8px;
       pointer-events: none;
       user-select: none;
     }
   </style>
+</head>
+<body>
+  <div class="aviso-copiado" id="avisoCopiado">Comando copiado al portapapeles</div>
+
+  <div class="contenedor">
+    <div class="encabezado">
+      <div>
+        <h1>Soporte JG</h1>
+        <p>Panel rápido de comandos y utilidades de diagnóstico en Windows</p>
+      </div>
+      <div class="badge">Edición 2027</div>
+    </div>
+
+    <div class="buscador-caja">
+      <input
+        type="text"
+        id="buscador"
+        placeholder="Buscar herramienta o comando (ej. ipconfig, red, disco, sfc)..."
+        oninput="filtrarTarjetas()"
+      />
+    </div>
+
+    <div class="grid" id="gridTarjetas">
+      <div class="tarjeta" data-busqueda="red ipconfig dns renovar ip">
+        <div>
+          <h2>Renovar IP y limpiar DNS</h2>
+          <p>Útil cuando un equipo no navega o tiene conflictos de resolución de nombres.</p>
+        </div>
+        <div class="codigo-rapido">ipconfig /flushdns &amp;&amp; ipconfig /renew</div>
+        <button class="btn" onclick="copiarTexto('ipconfig /flushdns && ipconfig /renew')">Copiar comando</button>
+      </div>
+
+      <div class="tarjeta" data-busqueda="sistema archivos sfc reparar windows">
+        <div>
+          <h2>Revisar archivos de Windows</h2>
+          <p>Verifica y repara archivos dañados del sistema operativo desde CMD como administrador.</p>
+        </div>
+        <div class="codigo-rapido">sfc /scannow</div>
+        <button class="btn" onclick="copiarTexto('sfc /scannow')">Copiar comando</button>
+      </div>
+
+      <div class="tarjeta" data-busqueda="disco chkdsk errores unidad">
+        <div>
+          <h2>Verificar estado del disco</h2>
+          <p>Comprueba errores lógicos en la unidad principal del sistema.</p>
+        </div>
+        <div class="codigo-rapido">chkdsk C: /f /r</div>
+        <button class="btn" onclick="copiarTexto('chkdsk C: /f /r')">Copiar comando</button>
+      </div>
+
+      <div class="tarjeta" data-busqueda="red ping conectividad internet router">
+        <div>
+          <h2>Prueba rápida de conexión</h2>
+          <p>Verifica latencia y pérdida de paquetes hacia un servidor externo.</p>
+        </div>
+        <div class="codigo-rapido">ping 8.8.8.8 -t</div>
+        <button class="btn" onclick="copiarTexto('ping 8.8.8.8 -t')">Copiar comando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creado por Javier Gómez 2027 -->
   <div class="firma-jg">Creado por Javier Gómez 2027 · Hecho con amor ❤️</div>
 
+  <script>
+    function copiarTexto(texto) {
+      navigator.clipboard.writeText(texto).then(() => {
+        const aviso = document.getElementById("avisoCopiado");
+        aviso.style.display = "block";
+        setTimeout(() => {
+          aviso.style.display = "none";
+        }, 1800);
+      });
+    }
+
+    function filtrarTarjetas() {
+      const consulta = document.getElementById("buscador").value.toLowerCase().trim();
+      const tarjetas = document.querySelectorAll(".tarjeta");
+      tarjetas.forEach((tarjeta) => {
+        const texto = (tarjeta.innerText + " " + (tarjeta.dataset.busqueda || "")).toLowerCase();
+        tarjeta.style.display = texto.includes(consulta) ? "flex" : "none";
+      });
+    }
+  </script>
 </body>
 </html>
